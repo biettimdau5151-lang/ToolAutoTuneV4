@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <NuGetAudit>false</NuGetAudit>
+    <BuildCppAnalyzerOnBuild>false</BuildCppAnalyzerOnBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\AutoTuneAnalyzerService\build\AutoTuneAnalyzerService.exe" Condition="Exists('..\AutoTuneAnalyzerService\build\AutoTuneAnalyzerService.exe')">
+      <Link>AutoTuneAnalyzerService.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <Target Name="BuildCppAnalyzerService" BeforeTargets="Build" Condition="'$(BuildCppAnalyzerOnBuild)' == 'true' and Exists('..\AutoTuneAnalyzerService\build_service.cmd')">
+    <Exec Command="&quot;..\AutoTuneAnalyzerService\build_service.cmd&quot;" />
+  </Target>
+
+</Project>
